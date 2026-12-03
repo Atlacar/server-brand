@@ -17,3 +17,8 @@ class TestFooter(HttpCase):
         self.assertNotIn("Powered by", html)
         self.assertNotIn("odoo.com?utm_source=db", html)
         self.assertNotIn("Create a", html.split("o_footer_copyright")[-1][:600])
+
+    def test_generator_meta_removed(self):
+        html = self.url_open("/").text
+        self.assertIn("<head>", html)
+        self.assertNotIn('name="generator"', html)
