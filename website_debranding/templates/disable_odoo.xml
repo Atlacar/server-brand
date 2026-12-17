@@ -15,4 +15,13 @@
             <t t-out="final_message" />
         </xpath>
     </template>
+    <!-- Remove <meta name="generator" content="Odoo"/> -->
+    <template
+        id="layout_meta_generator"
+        inherit_id="website.layout"
+        name="Remove Odoo Generator Meta Tag"
+        priority="999"
+    >
+        <xpath expr="//meta[@name='generator']" position="replace" />
+    </template>
 </odoo>
